@@ -41,7 +41,9 @@ def exchange_quote(country, browser):
     page.set_default_timeout(25000)
     try:
         if country == "egypt":
-            page.goto(SOURCES[country], wait_until="commit")
+            response = page.goto(SOURCES[country], wait_until="commit")
+            if response and response.status >= 400:
+                raise ValueError(f"Investing.com returned HTTP {response.status} ({page.title()})")
             page.locator("h1").filter(has_text="EGX 30").first.wait_for()
             fields = ["instrument-price-last", "instrument-price-change", "instrument-price-change-percent"]
             return quote(country, *(page.locator(f'[data-test="{field}"]').first.inner_text() for field in fields))
@@ -51,5 +53,8 @@ def exchange_quote(country, browser):
         page.wait_for_function("pattern => new RegExp(pattern).test(document.body.innerText)", arg=pattern)
         values = re.search(pattern, page.locator("body").inner_text())
         return quote(country, *values.groups())
+    except Exception as error:
+        summary = " ".join(page.locator("body").inner_text(timeout=3000).split())[:550]
+        raise RuntimeError(f"{error} | {page.title()} | {summary}") from error
     finally:
         page.close()
