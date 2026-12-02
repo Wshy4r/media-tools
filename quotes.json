@@ -1,0 +1,30 @@
+{
+  "oman": {
+    "value": 7283.005,
+    "change": 75.495,
+    "changePercentage": 1.05,
+    "sourceUrl": "https://www.mubasher.info/markets/MSM",
+    "checkedAt": "2026-12-02T11:06:44+00:00"
+  },
+  "egypt": {
+    "value": 51384.219,
+    "change": -55.32,
+    "changePercentage": -0.11,
+    "sourceUrl": "https://www.mubasher.info/markets/EGX",
+    "checkedAt": "2026-12-02T11:06:44+00:00"
+  },
+  "bahrain": {
+    "value": 1787.235,
+    "change": -12.476,
+    "changePercentage": -0.69,
+    "sourceUrl": "https://www.mubasher.info/markets/BB",
+    "checkedAt": "2026-12-02T11:06:44+00:00"
+  },
+  "jordan": {
+    "value": 4013.97,
+    "change": 20.9,
+    "changePercentage": 0.52,
+    "sourceUrl": "https://www.ase.com.jo/en",
+    "checkedAt": "2026-12-02T11:06:45+00:00"
+  }
+}
