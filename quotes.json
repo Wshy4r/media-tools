@@ -28,11 +28,12 @@
     "checkedAt": "2026-12-02T12:55:29+00:00"
   },
   "kuwait": {
-    "value": 9339.25,
-    "change": 10.8,
-    "changePercentage": 0.12,
+    "value": 9029.78,
+    "change": -15.01,
+    "changePercentage": -0.17,
     "sourceUrl": "https://www.boursakuwait.com.kw/en/",
-    "checkedAt": "2026-12-02T12:47:58+00:00"
+    "indexName": "Premier Market",
+    "checkedAt": "2026-12-02T13:04:29+00:00"
   },
   "qatar": {
     "value": 10262.45,
