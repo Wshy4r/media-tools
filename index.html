@@ -2011,7 +2011,7 @@ function showApp(app) {
         $('#dynamic_columns_generator').on('input', 'input', function() {
             const row = $(this).closest('.column');
             row.find("input[name='company_name[]']").removeData('quoteSource');
-            row.find('.quote-source').remove();
+            row.find('.quote-source, .quote-time').remove();
         });
 
         function checkForZeroValues() {
@@ -2065,6 +2065,16 @@ function showApp(app) {
                 document.addEventListener('media-tools-market-response', receive);
                 document.dispatchEvent(new CustomEvent('media-tools-market-request', {detail: {id, country}}));
             });
+        }
+
+        async function fetchPublishedQuotes() {
+            const url = 'https://raw.githubusercontent.com/Wshy4r/media-tools/market-data/quotes.json';
+            try {
+                const response = await fetch(url, {cache: 'no-store', signal: AbortSignal.timeout(12000)});
+                return response.ok ? await response.json() : {};
+            } catch {
+                return {};
+            }
         }
 
         async function fetchMarketQuote(country) {
@@ -2140,11 +2150,17 @@ function showApp(app) {
                 { idx: egyptIndex, data: egyptData },
                 { idx: jordanIndex, data: jordanData }
             ].forEach(({ idx, data }) => {
+                if (idx !== undefined) $(companyInputs[idx]).closest('.column').find('.quote-time').remove();
                 if (idx !== undefined && !data) {
                     $([valueInputs[idx], changeInputs[idx], percentInputs[idx]]).val('');
                 }
                 if (idx !== undefined && data) {
                     $(companyInputs[idx]).val(companies[idx]).data("quoteSource", data.sourceUrl);
+                    if (data.checkedAt) {
+                        const checked = new Date(data.checkedAt);
+                        $('<small>', {class: 'quote-time', text: 'Source checked ' + checked.toLocaleString()})
+                            .appendTo($(companyInputs[idx]).closest('.column')).css('display', 'block');
+                    }
                     const format = {maximumSignificantDigits: 21};
                     $(valueInputs[idx]).val(data.value.toLocaleString('en-US', format));
                     $(changeInputs[idx]).val(data.change.toLocaleString('en-US', {...format, signDisplay: 'always'}));
@@ -2200,12 +2216,14 @@ function showApp(app) {
             $(this).addClass('is-loading');
 
             if (config.zagtraderIds && config.zagtraderIds.length > 0) {
+                const published = location.hostname === 'wshy4r.github.io' ? fetchPublishedQuotes() : null;
+                const quoteFor = async country => published ? (await published)[country] : fetchMarketQuote(country);
                 const [zagData, msxData, bahrainData, egyptData, jordanData] = await Promise.all([
                     fetchZagTraderData(config.zagtraderIds),
-                    config.msxIndex !== undefined ? fetchMarketQuote('oman') : Promise.resolve(null),
-                    config.bahrainIndex !== undefined ? fetchMarketQuote('bahrain') : Promise.resolve(null),
-                    config.egyptIndex !== undefined ? fetchMarketQuote('egypt') : Promise.resolve(null),
-                    config.jordanIndex !== undefined ? fetchMarketQuote('jordan') : Promise.resolve(null)
+                    config.msxIndex !== undefined ? quoteFor('oman') : Promise.resolve(null),
+                    config.bahrainIndex !== undefined ? quoteFor('bahrain') : Promise.resolve(null),
+                    config.egyptIndex !== undefined ? quoteFor('egypt') : Promise.resolve(null),
+                    config.jordanIndex !== undefined ? quoteFor('jordan') : Promise.resolve(null)
                 ]);
                 $(this).removeClass('is-loading');
                 fillFormWithZagTraderData(zagData, config.companies, config.msxIndex, msxData, config.bahrainIndex, bahrainData, config.egyptIndex, egyptData, config.jordanIndex, jordanData);

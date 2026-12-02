@@ -1,0 +1,40 @@
+name: Refresh public market quotes
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  push:
+    branches: [master]
+    paths: ['.github/workflows/market-quotes.yml', 'refresh_market_quotes.py', 'server.py']
+permissions:
+  contents: write
+concurrency:
+  group: public-market-quotes
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: market-data
+          path: published
+      - name: Read original market sources
+        id: fetch
+        continue-on-error: true
+        run: python3 refresh_market_quotes.py published/quotes.json
+      - name: Publish successful checks
+        working-directory: published
+        run: |
+          git add quotes.json
+          if ! git diff --cached --quiet; then
+            git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Refresh market quotes"
+            git push origin HEAD:market-data
+          fi
+      - name: Report unavailable sources
+        if: steps.fetch.outcome == 'failure'
+        run: exit 1
