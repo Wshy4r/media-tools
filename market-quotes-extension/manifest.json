@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Media Tools Arab Market Quotes",
+  "description": "Read the four Arab market quotes for a locally opened Media Tools page.",
+  "version": "1.0.0",
+  "host_permissions": ["https://www.mubasher.info/*", "https://www.ase.com.jo/*"],
+  "background": {"service_worker": "quotes.js"},
+  "content_scripts": [{
+    "matches": ["file:///*/index.html"],
+    "js": ["local-page.js"],
+    "run_at": "document_idle"
+  }]
+}
