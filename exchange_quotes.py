@@ -7,6 +7,7 @@ SOURCES = {
     "kuwait": "https://www.boursakuwait.com.kw/en/",
     "oman": "https://www.msx.om/",
     "egypt": "https://www.investing.com/indices/egx30",
+    "bahrain": "https://bahrainbourse.com/",
     "qatar": "https://www.qe.com.qa/",
 }
 
@@ -39,6 +40,27 @@ def exchange_quote(country, browser):
     page = browser.new_page()
     page.set_default_timeout(25000)
     try:
+        if country == "bahrain":
+            # Load just the homepage and the scripts used by its All Share Index card.
+            def load_index_resources(route):
+                url = route.request.url
+                if (route.request.resource_type in ("document", "xhr", "fetch")
+                        or "jquery-" in url or "BahrainAllShareIndexHomePageUserControl.js" in url):
+                    route.continue_()
+                else:
+                    route.abort()
+
+            page.route("**/*", load_index_resources)
+            page.goto(SOURCES[country] + "en", wait_until="domcontentloaded")
+            with page.expect_response(lambda r: r.url.split("?")[0] ==
+                    "https://webapi.bahrainbourse.com/api/nearrealtime/GetHomePageBahrainAllShareIndex") as pending:
+                page.evaluate("CreateAllShareIndexTableFromJSON()")
+            response = pending.value
+            if not response.ok:
+                raise ValueError(f"Bahrain Bourse returned HTTP {response.status}")
+            row = response.json()[0]
+            change, percent = row["Change"].replace("%", "").split()
+            return quote(country, row["Index"], change, percent)
         if country == "egypt":
             response = page.goto(SOURCES[country], wait_until="commit")
             if response and response.status >= 400:

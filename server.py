@@ -36,7 +36,6 @@ RENDER_JOBS_LOCK = threading.Lock()
 MARKET_SYMBOLS = {
     "oman": ("MSM", "MSX30"),
     "egypt": ("EGX", "EGX30"),
-    "bahrain": ("BB", "BHBX"),
     "jordan": ("ASE", "ASEGI"),
 }
 
@@ -65,6 +64,12 @@ def fetch_amman_quote():
 
 
 def fetch_market_quote(country):
+    if country == "bahrain":
+        published = read_market_json("https://raw.githubusercontent.com/Wshy4r/media-tools/market-data/quotes.json")
+        entry = published.get("bahrain") or {}
+        if entry.get("sourceUrl") != "https://bahrainbourse.com/":
+            raise ValueError("Bahrain Bourse quote unavailable")
+        return entry
     market, index = MARKET_SYMBOLS[country]
     try:
         payload = read_market_json(f"https://www.mubasher.info/api/v1/tadawuly/marketIndex/{market}")
@@ -96,7 +101,7 @@ class MediaToolsHandler(SimpleHTTPRequestHandler):
         parsed = urlparse(self.path)
         if parsed.path.startswith("/api/market-quote/"):
             country = parsed.path.split("/")[-1]
-            if country not in MARKET_SYMBOLS:
+            if country != "bahrain" and country not in MARKET_SYMBOLS:
                 self.send_error(404)
                 return
             try:

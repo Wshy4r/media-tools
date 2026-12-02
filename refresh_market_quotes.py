@@ -17,7 +17,7 @@ def refresh(path):
         browser = playwright.chromium.launch(channel="chrome", headless=False,
                                              executable_path=os.environ.get("CHROME_PATH"))
         try:
-            for country in [*SOURCES, "bahrain", "jordan"]:
+            for country in [*SOURCES, "jordan"]:
                 cached = quotes.get(country, {})
                 if ((country in SOURCES and cached.get("sourceUrl") != SOURCES[country])
                         or (country == "kuwait" and cached.get("indexName") != "Premier Market")):

@@ -981,7 +981,7 @@
                         <a href="https://www.boursakuwait.com.kw/en/" target="_blank" style="background: #e8dcc8; color: #5c5141; padding: 6px 12px; border-radius: 20px; text-decoration: none; font-size: 0.85rem; font-weight: 500;">بورصة الكويت</a>
                         <a href="https://www.qe.com.qa/" target="_blank" style="background: #e8dcc8; color: #5c5141; padding: 6px 12px; border-radius: 20px; text-decoration: none; font-size: 0.85rem; font-weight: 500;">بورصة قطر</a>
                         <a href="https://www.msx.om/" target="_blank" style="background: #e8dcc8; color: #5c5141; padding: 6px 12px; border-radius: 20px; text-decoration: none; font-size: 0.85rem; font-weight: 500;">سوق مسقط</a>
-                        <a href="https://www.bahrainbourse.com/" target="_blank" style="background: #e8dcc8; color: #5c5141; padding: 6px 12px; border-radius: 20px; text-decoration: none; font-size: 0.85rem; font-weight: 500;">بورصة البحرين</a>
+                        <a href="https://bahrainbourse.com/" target="_blank" style="background: #e8dcc8; color: #5c5141; padding: 6px 12px; border-radius: 20px; text-decoration: none; font-size: 0.85rem; font-weight: 500;">بورصة البحرين</a>
                         <a href="https://www.investing.com/indices/egx30" target="_blank" style="background: #e8dcc8; color: #5c5141; padding: 6px 12px; border-radius: 20px; text-decoration: none; font-size: 0.85rem; font-weight: 500;">بورصة مصر</a>
                         <a href="https://www.ase.com.jo/en" target="_blank" style="background: #e8dcc8; color: #5c5141; padding: 6px 12px; border-radius: 20px; text-decoration: none; font-size: 0.85rem; font-weight: 500;">بورصة الأردن</a>
                     </div>
@@ -2003,14 +2003,15 @@ function showApp(app) {
             'بورصة الكويت': 'https://www.boursakuwait.com.kw/en/',
             'بورصة قطر': 'https://www.qe.com.qa/',
             'سوق مسقط': 'https://www.msx.om/',
-            'بورصة البحرين': 'https://www.bahrainbourse.com/',
+            'بورصة البحرين': 'https://bahrainbourse.com/',
             'بورصة مصر': 'https://www.investing.com/indices/egx30',
             'بورصة الأردن': 'https://www.ase.com.jo/en'
         };
 
         const selectedSources = {
             kuwait: arabMarketLinks['بورصة الكويت'], qatar: arabMarketLinks['بورصة قطر'],
-            oman: arabMarketLinks['سوق مسقط'], egypt: arabMarketLinks['بورصة مصر']
+            oman: arabMarketLinks['سوق مسقط'], egypt: arabMarketLinks['بورصة مصر'],
+            bahrain: arabMarketLinks['بورصة البحرين']
         };
 
         $('#dynamic_columns_generator').on('input', 'input', function() {

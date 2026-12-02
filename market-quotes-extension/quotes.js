@@ -1,6 +1,5 @@
 const markets = new Map([
     ['oman', ['MSM', 'MSX30']],
-    ['bahrain', ['BB', 'BHBX']],
     ['egypt', ['EGX', 'EGX30']],
     ['jordan', ['ASE', 'ASEGI']]
 ]);
@@ -15,6 +14,10 @@ async function readJson(url) {
 }
 
 async function marketQuote(country) {
+    if (country === 'bahrain') {
+        const {bahrain} = await readJson('https://raw.githubusercontent.com/Wshy4r/media-tools/market-data/quotes.json');
+        return bahrain?.sourceUrl === 'https://bahrainbourse.com/' ? bahrain : null;
+    }
     const [market, index] = markets.get(country);
     try {
         const payload = await readJson('https://www.mubasher.info/api/v1/tadawuly/marketIndex/' + market);
@@ -38,7 +41,7 @@ async function marketQuote(country) {
 }
 
 chrome.runtime.onMessage.addListener((message, sender, respond) => {
-    if (sender.id !== chrome.runtime.id || !sender.url?.startsWith('file:') || !markets.has(message?.country)) return;
+    if (sender.id !== chrome.runtime.id || !sender.url?.startsWith('file:') || (message?.country !== 'bahrain' && !markets.has(message?.country))) return;
     marketQuote(message.country).then(respond, () => respond(null));
     return true;
 });
