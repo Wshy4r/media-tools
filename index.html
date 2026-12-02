@@ -2113,7 +2113,7 @@ function showApp(app) {
                     const response = await fetch(url, {signal: AbortSignal.timeout(12000)});
                     const data = await response.json();
                     if (data && data.code === "R200" && data.data && data.data.list && data.data.list.length > 0) {
-                        return {...data.data.list[0], sourceUrl: url};
+                        return {...data.data.list[0], sourceUrl: `https://www.cnbcarabia.com/quotes/${tickerId}`};
                     }
                     return null;
                 } catch (error) { return null; }
