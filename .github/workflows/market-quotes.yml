@@ -5,7 +5,7 @@ on:
     - cron: '7,22,37,52 * * * *'
   push:
     branches: [master]
-    paths: ['.github/workflows/market-quotes.yml', 'refresh_market_quotes.py', 'server.py']
+    paths: ['.github/workflows/market-quotes.yml', 'refresh_market_quotes.py', 'exchange_quotes.py', 'server.py']
 permissions:
   contents: write
 concurrency:
@@ -23,10 +23,12 @@ jobs:
         with:
           ref: market-data
           path: published
+      - name: Install browser client
+        run: python3 -m pip install playwright==1.56.0
       - name: Read original market sources
         id: fetch
         continue-on-error: true
-        run: python3 refresh_market_quotes.py published/quotes.json
+        run: xvfb-run -a python3 refresh_market_quotes.py published/quotes.json
       - name: Publish successful checks
         working-directory: published
         run: |

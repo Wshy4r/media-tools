@@ -971,7 +971,7 @@
             <div class="column is-11">
                 <div style="background: #fdf6e3; border: 1px solid #d4c4a8; border-radius: 8px; padding: 14px 20px;">
                     <p style="color: #5c5141; font-size: 0.95rem; margin-bottom: 10px;">
-                        <strong>Note:</strong> To double check and any data issues, please take numbers from the official country stock website:
+                        <strong>Note:</strong> Use these market pages to check the figures.
                     </p>
                     <p id="standalone-market-help" hidden>For file-only quotes, load the market-quotes-extension folder in Chrome Extensions, enable Allow access to file URLs, then reload this page.</p>
                     <div style="display: flex; flex-wrap: wrap; gap: 8px;">
@@ -982,7 +982,7 @@
                         <a href="https://www.qe.com.qa/" target="_blank" style="background: #e8dcc8; color: #5c5141; padding: 6px 12px; border-radius: 20px; text-decoration: none; font-size: 0.85rem; font-weight: 500;">بورصة قطر</a>
                         <a href="https://www.msx.om/" target="_blank" style="background: #e8dcc8; color: #5c5141; padding: 6px 12px; border-radius: 20px; text-decoration: none; font-size: 0.85rem; font-weight: 500;">سوق مسقط</a>
                         <a href="https://www.bahrainbourse.com/" target="_blank" style="background: #e8dcc8; color: #5c5141; padding: 6px 12px; border-radius: 20px; text-decoration: none; font-size: 0.85rem; font-weight: 500;">بورصة البحرين</a>
-                        <a href="https://www.bloomberg.com/quote/EGX30:IND" target="_blank" style="background: #e8dcc8; color: #5c5141; padding: 6px 12px; border-radius: 20px; text-decoration: none; font-size: 0.85rem; font-weight: 500;">بورصة مصر</a>
+                        <a href="https://www.investing.com/indices/egx30" target="_blank" style="background: #e8dcc8; color: #5c5141; padding: 6px 12px; border-radius: 20px; text-decoration: none; font-size: 0.85rem; font-weight: 500;">بورصة مصر</a>
                         <a href="https://www.ase.com.jo/en" target="_blank" style="background: #e8dcc8; color: #5c5141; padding: 6px 12px; border-radius: 20px; text-decoration: none; font-size: 0.85rem; font-weight: 500;">بورصة الأردن</a>
                     </div>
                 </div>
@@ -1982,8 +1982,8 @@ function showApp(app) {
                 rows: 9,
                 companies: ['السوق السعودي', 'سوق أبوظبي', 'سوق دبي', 'بورصة الكويت', 'بورصة قطر', 'سوق مسقط', 'بورصة البحرين', 'بورصة مصر', 'بورصة الأردن'],
                 symbols: [],
-                zagtraderIds: [10696, 1130, 1128, 10905, 11552],
-                msxIndex: 5, bahrainIndex: 6, egyptIndex: 7, jordanIndex: 8,
+                zagtraderIds: [10696, 1130, 1128],
+                additionalMarkets: ['kuwait', 'qatar', 'oman', 'bahrain', 'egypt', 'jordan'],
                 language: 'ar'
             },
             'أسعار النفط': {
@@ -2004,8 +2004,13 @@ function showApp(app) {
             'بورصة قطر': 'https://www.qe.com.qa/',
             'سوق مسقط': 'https://www.msx.om/',
             'بورصة البحرين': 'https://www.bahrainbourse.com/',
-            'بورصة مصر': 'https://www.bloomberg.com/quote/EGX30:IND',
+            'بورصة مصر': 'https://www.investing.com/indices/egx30',
             'بورصة الأردن': 'https://www.ase.com.jo/en'
+        };
+
+        const selectedSources = {
+            kuwait: arabMarketLinks['بورصة الكويت'], qatar: arabMarketLinks['بورصة قطر'],
+            oman: arabMarketLinks['سوق مسقط'], egypt: arabMarketLinks['بورصة مصر']
         };
 
         $('#dynamic_columns_generator').on('input', 'input', function() {
@@ -2122,7 +2127,7 @@ function showApp(app) {
             return results;
         }
 
-        function fillFormWithZagTraderData(quotes, companies, msxIndex, msxData, bahrainIndex, bahrainData, egyptIndex, egyptData, jordanIndex, jordanData) {
+        function fillFormWithZagTraderData(quotes, companies, additionalQuotes) {
             const companyInputs = $("input[name='company_name[]']");
             const valueInputs = $("input[name='value_number[]']");
             const changeInputs = $("input[name='inc_dev_value[]']");
@@ -2143,13 +2148,8 @@ function showApp(app) {
                 }
             });
 
-            // Fill additional markets (Muscat, Bahrain, Egypt, Jordan)
-            [
-                { idx: msxIndex, data: msxData },
-                { idx: bahrainIndex, data: bahrainData },
-                { idx: egyptIndex, data: egyptData },
-                { idx: jordanIndex, data: jordanData }
-            ].forEach(({ idx, data }) => {
+            additionalQuotes.forEach((data, index) => {
+                const idx = quotes.length + index;
                 if (idx !== undefined && !data) {
                     $([valueInputs[idx], changeInputs[idx], percentInputs[idx]]).val('');
                 }
@@ -2210,22 +2210,25 @@ function showApp(app) {
             $(this).addClass('is-loading');
 
             if (config.zagtraderIds && config.zagtraderIds.length > 0) {
-                const published = location.hostname === 'wshy4r.github.io' ? fetchPublishedQuotes() : null;
-                const quoteFor = async country => published ? (await published)[country] : fetchMarketQuote(country);
-                const [zagData, msxData, bahrainData, egyptData, jordanData] = await Promise.all([
-                    fetchZagTraderData(config.zagtraderIds),
-                    config.msxIndex !== undefined ? quoteFor('oman') : Promise.resolve(null),
-                    config.bahrainIndex !== undefined ? quoteFor('bahrain') : Promise.resolve(null),
-                    config.egyptIndex !== undefined ? quoteFor('egypt') : Promise.resolve(null),
-                    config.jordanIndex !== undefined ? quoteFor('jordan') : Promise.resolve(null)
+                const published = fetchPublishedQuotes();
+                const additional = config.additionalMarkets.map(async country => {
+                    if (selectedSources[country] || location.hostname === 'wshy4r.github.io') {
+                        const entry = (await published)[country];
+                        if (selectedSources[country] && entry?.sourceUrl !== selectedSources[country]) return null;
+                        return entry;
+                    }
+                    return fetchMarketQuote(country);
+                });
+                const [zagData, additionalQuotes] = await Promise.all([
+                    fetchZagTraderData(config.zagtraderIds), Promise.all(additional)
                 ]);
                 $(this).removeClass('is-loading');
-                fillFormWithZagTraderData(zagData, config.companies, config.msxIndex, msxData, config.bahrainIndex, bahrainData, config.egyptIndex, egyptData, config.jordanIndex, jordanData);
+                fillFormWithZagTraderData(zagData, config.companies, additionalQuotes);
                 document.getElementById('standalone-market-help').hidden = location.protocol !== 'file:' ||
                     document.documentElement.dataset.mediaToolsQuotes === 'ready' ||
-                    [msxData, bahrainData, egyptData, jordanData].some(Boolean);
+                    config.additionalMarkets.every((market, i) => selectedSources[market] || additionalQuotes[i]);
                 checkForZeroValues();
-                if (!(zagData.some(Boolean) || msxData || bahrainData || egyptData || jordanData)) {
+                if (!(zagData.some(Boolean) || additionalQuotes.some(Boolean))) {
                     alert('Error fetching Arab markets data. Please try again.');
                 }
             } else if (config.symbols && config.symbols.length > 0) {
