@@ -14,11 +14,11 @@
     "checkedAt": "2026-12-02T12:46:56+00:00"
   },
   "bahrain": {
-    "value": 1793.064,
-    "change": 5.829,
+    "value": 1793.06,
+    "change": 5.83,
     "changePercentage": 0.33,
-    "sourceUrl": "https://www.mubasher.info/markets/BB",
-    "checkedAt": "2026-12-02T13:06:26+00:00"
+    "sourceUrl": "https://bahrainbourse.com/",
+    "checkedAt": "2026-12-02T13:20:16+00:00"
   },
   "jordan": {
     "value": 4013.97,
