@@ -1,7 +1,6 @@
 """Read the public quotes shown by the selected exchanges and Investing.com."""
 import json
 import math
-import re
 import subprocess
 
 SOURCES = {
@@ -48,11 +47,12 @@ def exchange_quote(country, browser):
             fields = ["instrument-price-last", "instrument-price-change", "instrument-price-change-percent"]
             return quote(country, *(page.locator(f'[data-test="{field}"]').first.inner_text() for field in fields))
         page.goto(SOURCES[country] + "securities/prices-and-screens/market-watch/", wait_until="commit")
-        page.locator("span.mkt-watch-index-price-inactive").filter(has_text="BK Main 50").first.click()
-        pattern = r"BK Main 50\s+([1-9][\d,.]*)\s+Change\s+([+−\-\d,.]+)\s+([+−\-\d,.]+)%"
-        page.wait_for_function("pattern => new RegExp(pattern).test(document.body.innerText)", arg=pattern)
-        values = re.search(pattern, page.locator("body").inner_text())
-        return quote(country, *values.groups())
+        # Market Watch opens on Premier Market. Match its detail panel, including the index name.
+        pattern = r"Premier Market\s+([1-9][\d,.]*)\s+Change\s+([+−\-\d,.]+)\s+([+−\-\d,.]+)%"
+        fields = page.wait_for_function(
+            "pattern => document.body?.innerText.match(new RegExp(pattern))?.slice(1)", arg=pattern
+        ).json_value()
+        return dict(quote(country, *fields), indexName="Premier Market")
     except Exception as error:
         summary = " ".join(page.locator("body").inner_text(timeout=3000).split())[:550]
         raise RuntimeError(f"{error} | {page.title()} | {summary}") from error

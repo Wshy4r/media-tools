@@ -2215,6 +2215,7 @@ function showApp(app) {
                     if (selectedSources[country] || location.hostname === 'wshy4r.github.io') {
                         const entry = (await published)[country];
                         if (selectedSources[country] && entry?.sourceUrl !== selectedSources[country]) return null;
+                        if (country === 'kuwait' && entry?.indexName !== 'Premier Market') return null;
                         return entry;
                     }
                     return fetchMarketQuote(country);

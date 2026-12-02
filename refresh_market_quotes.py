@@ -18,7 +18,9 @@ def refresh(path):
                                              executable_path=os.environ.get("CHROME_PATH"))
         try:
             for country in [*SOURCES, "bahrain", "jordan"]:
-                if country in SOURCES and quotes.get(country, {}).get("sourceUrl") != SOURCES[country]:
+                cached = quotes.get(country, {})
+                if ((country in SOURCES and cached.get("sourceUrl") != SOURCES[country])
+                        or (country == "kuwait" and cached.get("indexName") != "Premier Market")):
                     quotes.pop(country, None)
                 for attempt in range(2):
                     try:
