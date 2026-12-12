@@ -4,28 +4,28 @@
     "change": 40.7,
     "changePercentage": 0.57,
     "sourceUrl": "https://www.msx.om/",
-    "checkedAt": "2026-12-12T02:56:46+00:00"
+    "checkedAt": "2026-12-12T18:00:39+00:00"
   },
   "egypt": {
     "value": 50725.17,
     "change": -222.34,
     "changePercentage": -0.44,
     "sourceUrl": "https://www.investing.com/indices/egx30",
-    "checkedAt": "2026-12-12T02:56:49+00:00"
+    "checkedAt": "2026-12-12T18:00:42+00:00"
   },
   "bahrain": {
     "value": 1790.63,
     "change": -0.59,
     "changePercentage": -0.03,
     "sourceUrl": "https://bahrainbourse.com/",
-    "checkedAt": "2026-12-12T02:56:51+00:00"
+    "checkedAt": "2026-12-12T18:00:45+00:00"
   },
   "jordan": {
     "value": 4100.07,
     "change": 11.29,
     "changePercentage": 0.28,
     "sourceUrl": "https://www.ase.com.jo/en",
-    "checkedAt": "2026-12-12T02:57:08+00:00"
+    "checkedAt": "2026-12-12T18:00:53+00:00"
   },
   "kuwait": {
     "value": 9029.78,
@@ -40,6 +40,6 @@
     "change": -23.11,
     "changePercentage": -0.22,
     "sourceUrl": "https://www.qe.com.qa/",
-    "checkedAt": "2026-12-12T02:57:07+00:00"
+    "checkedAt": "2026-12-12T18:00:49+00:00"
   }
 }
