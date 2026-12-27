@@ -4,7 +4,7 @@
     "change": 42.655,
     "changePercentage": 0.57,
     "sourceUrl": "https://www.msx.om/",
-    "checkedAt": "2026-12-27T16:37:45+00:00"
+    "checkedAt": "2026-12-27T21:02:42+00:00"
   },
   "egypt": {
     "value": 50760.76,
@@ -25,7 +25,7 @@
     "change": 3.2,
     "changePercentage": 0.08,
     "sourceUrl": "https://www.ase.com.jo/en",
-    "checkedAt": "2026-12-27T16:38:57+00:00"
+    "checkedAt": "2026-12-27T21:03:42+00:00"
   },
   "kuwait": {
     "value": 9029.78,
@@ -40,6 +40,6 @@
     "change": -13.71,
     "changePercentage": -0.13,
     "sourceUrl": "https://www.qe.com.qa/",
-    "checkedAt": "2026-12-27T16:38:55+00:00"
+    "checkedAt": "2026-12-27T21:03:40+00:00"
   }
 }
