@@ -1,10 +1,10 @@
 {
   "oman": {
-    "value": 7468.156,
-    "change": 11.855,
-    "changePercentage": 0.16,
+    "value": 7508.882,
+    "change": 40.726,
+    "changePercentage": 0.55,
     "sourceUrl": "https://www.msx.om/",
-    "checkedAt": "2026-12-27T02:31:12+00:00"
+    "checkedAt": "2026-12-27T09:25:39+00:00"
   },
   "egypt": {
     "value": 50760.76,
@@ -21,11 +21,11 @@
     "checkedAt": "2026-12-20T12:42:41+00:00"
   },
   "jordan": {
-    "value": 4137.48,
-    "change": 28.17,
-    "changePercentage": 0.69,
+    "value": 4137.41,
+    "change": -0.07,
+    "changePercentage": -0.0,
     "sourceUrl": "https://www.ase.com.jo/en",
-    "checkedAt": "2026-12-27T02:32:23+00:00"
+    "checkedAt": "2026-12-27T09:26:51+00:00"
   },
   "kuwait": {
     "value": 9029.78,
@@ -36,10 +36,10 @@
     "checkedAt": "2026-12-02T13:04:29+00:00"
   },
   "qatar": {
-    "value": 10492.84,
-    "change": 9.63,
-    "changePercentage": 0.09,
+    "value": 10479.77,
+    "change": -13.07,
+    "changePercentage": -0.12,
     "sourceUrl": "https://www.qe.com.qa/",
-    "checkedAt": "2026-12-27T02:32:21+00:00"
+    "checkedAt": "2026-12-27T09:26:49+00:00"
   }
 }
